@@ -61,7 +61,7 @@ def check_winner():
 
 
 def debug_data():
-    print("-"*20)
+    print("-" * 13)
     for row in range(ROWS):
         print("| ", end="")
         for col in range(COLS):
@@ -102,7 +102,7 @@ while running:
     elif event.type == pygame.MOUSEBUTTONDOWN and not winner:
         x, y = event.pos
         col = x // CELL_SIZE
-        row = y // CELL_SIZE
+        row = (y - STATUS_HEIGHT) // CELL_SIZE
         if board[row][col] is None:
             board[row][col] = current_player
             winner = check_winner()
